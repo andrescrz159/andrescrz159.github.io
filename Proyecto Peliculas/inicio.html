@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Inicio | RePelis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f 0%, #e20909 100%);
+      color: #1e1e2f;
+    }
+    header {
+      background: rgba(255,255,255,0.97);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e20909;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      height: 48px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.12);
+    }
+    .logo span {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #e20909;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(30,30,47,0.08);
+    }
+    nav a {
+      color: #1e1e2f;
+      margin-left: 24px;
+      text-decoration: none !important;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.5px;
+      border-radius: 8px;
+      padding: 7px 18px;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      border: none;
+      display: inline-block;
+    }
+    nav a:hover {
+      color: #e20909;
+      background: rgba(226,9,9,0.08);
+      text-decoration: none !important;
+      box-shadow: 0 2px 8px rgba(226,9,9,0.10);
+      border: none;
+    }
+    .hero {
+      max-width: 1200px;
+      margin: 40px auto 30px auto;
+      background: rgba(255,255,255,0.97);
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(30,30,47,0.18);
+      padding: 38px 28px 28px 38px;
+      display: flex;
+      align-items: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+    .hero img {
+      width: 220px;
+      border-radius: 14px;
+      box-shadow: 0 8px 32px rgba(30,30,47,0.18);
+    }
+    .hero-content {
+      flex: 1;
+      min-width: 220px;
+    }
+    .hero-content h1 {
+      font-size: 2.3rem;
+      color: #e20909;
+      font-weight: 700;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+    .hero-content p {
+      font-size: 1.1rem;
+      color: #444;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+    .hero-content .cta-btn {
+      background: linear-gradient(90deg, #e20909 60%, #1e1e2f 100%);
+      color: #fff;
+      padding: 13px 32px;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.10);
+      transition: background 0.3s, transform 0.2s;
+      letter-spacing: 1px;
+    }
+    .hero-content .cta-btn:hover {
+      background: linear-gradient(90deg, #1e1e2f 60%, #e20909 100%);
+      transform: translateY(-2px) scale(1.03);
+    }
+    .grid-section {
+      max-width: 1200px;
+      margin: 0 auto 40px auto;
+      padding: 0 10px;
+    }
+    .section-title {
+      color: #e20909;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 30px 0 18px 8px;
+      letter-spacing: 1px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 28px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.97);
+      border-radius: 14px;
+      box-shadow: 0 4px 16px rgba(30,30,47,0.13);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.18s, box-shadow 0.18s;
+      cursor: pointer;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 32px rgba(226,9,9,0.18);
+    }
+    .card img {
+      width: 100%;
+      height: 270px;
+      object-fit: cover;
+      background: #eee;
+    }
+    .card-content {
+      padding: 16px 14px 18px 14px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1e1e2f;
+      margin-bottom: 6px;
+    }
+    .card-desc {
+      font-size: 0.97rem;
+      color: #444;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .card-action {
+      text-align: right;
+    }
+    .card-action a {
+      color: #e20909;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.98rem;
+      transition: color 0.2s;
+    }
+    .card-action a:hover {
+      color: #1e1e2f;
+      text-decoration: underline;
+    }
+    @media (max-width: 950px) {
+      .hero {
+        flex-direction: column;
+        padding: 28px 10px 24px 10px;
+        gap: 20px;
+      }
+      .grid {
+        gap: 18px;
+      }
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 10px;
+      }
+      .hero {
+        padding: 18px 4px 14px 4px;
+      }
+      .section-title {
+        font-size: 1.1rem;
+      }
+      .card img {
+        height: 180px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="inicio.html" style="text-decoration:none;color:inherit;"><span id="logo-text">RePelis</span></a>
+    </div>
+    <nav>
+      <a href="inicio.html" id="nav-inicio">Inicio</a>
+      <a href="config.html" id="nav-config">Configuración</a>
+      <a href="iniciosesion.html" id="nav-cerrar">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=400&q=80" alt="Películas destacadas">
+    <div class="hero-content">
+      <h1>¡Bienvenido a RePelis!</h1>
+      <p>Explora y disfruta de las mejores películas y series. Navega, busca y pide tus títulos favoritos al instante.</p>
+      <button class="cta-btn" onclick="window.location.href='pedirpelicula.html'">¡Pide tu película ahora!</button>
+    </div>
+  </section>
+
+  <div class="grid-section">
+    <div class="section-title">Películas populares</div>
+    <div class="grid">
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/8UlWHLMpgZm9bx6QYh0NFoq67TZ.jpg" alt="Wonder Woman 1984">
+        <div class="card-content">
+          <div class="card-title">Wonder Woman 1984</div>
+          <div class="card-desc">Acción, Aventura, Fantasía. Diana Prince se enfrenta a nuevos enemigos en los años 80.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/kf456ZqeC45XTvo6W9pW5clYKfQ.jpg" alt="Soul">
+        <div class="card-content">
+          <div class="card-title">Soul</div>
+          <div class="card-desc">Animación, Familia. Un músico tiene la oportunidad de reencontrar su pasión por la vida.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/pgqgaUx1cJb5oZQQ5v0tNARCeBp.jpg" alt="Godzilla vs. Kong">
+        <div class="card-content">
+          <div class="card-title">Godzilla vs. Kong</div>
+          <div class="card-desc">Acción, Ciencia ficción. Dos titanes legendarios se enfrentan en una batalla épica.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://www.gratistodo.com/wp-content/uploads/2021/06/raya-and-the-last-dragon-wallpapers-2-1536x865.jpg" alt="Raya y el último dragón">
+        <div class="card-content">
+          <div class="card-title">Raya y el último dragón</div>
+          <div class="card-desc">Animación, Aventura. Una guerrera busca al último dragón para salvar su reino.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+     
+    </div>
+
+    <div class="section-title">Series recomendadas</div>
+    <div class="grid">
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/sWgBv7LV2PRoQgkxwlibdGXKz1S.jpg" alt="The Mandalorian">
+        <div class="card-content">
+          <div class="card-title">The Mandalorian</div>
+          <div class="card-desc">Ciencia ficción, Aventura. Un cazarrecompensas viaja por la galaxia tras la caída del Imperio.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/glKDfE6btIRcVB5zrjspRIs4r52.jpg" alt="WandaVision">
+        <div class="card-content">
+          <div class="card-title">WandaVision</div>
+          <div class="card-desc">Drama, Misterio. Wanda y Vision viven una vida suburbana que esconde secretos.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://vader.news/__export/1617667068623/sites/gadgets/img/2021/04/05/loki.jpeg_486200072.jpeg" alt="Loki">
+        <div class="card-content">
+          <div class="card-title">Loki</div>
+          <div class="card-desc">Acción, Fantasía. El dios del engaño viaja a través del tiempo y el espacio.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      <div class="card">
+        <img src="https://image.tmdb.org/t/p/w500/x2LSRK2Cm7MZhjluni1msVJ3wDF.jpg" alt="Stranger Things">
+        <div class="card-content">
+          <div class="card-title">Stranger Things</div>
+          <div class="card-desc">Ciencia ficción, Misterio. Un grupo de niños enfrenta sucesos paranormales en su pueblo.</div>
+          <div class="card-action"><a href="#">Ver más</a></div>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+
+  <div id="modal-reproductor" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(30,30,47,0.18);backdrop-filter:blur(6px);z-index:9999;align-items:center;justify-content:center;animation:fadeInModal 0.4s;">
+    <div id="modal-rep-content" style="background:linear-gradient(135deg,#fff 80%,#f7f7f7 100%);padding:28px 22px 22px 22px;border-radius:18px;box-shadow:0 16px 48px rgba(30,30,47,0.22),0 2px 8px #e20909;max-width:340px;min-width:220px;position:relative;text-align:center;animation:popUpModal 0.5s;">
+      <img id="rep-img" src="" alt="Imagen" style="width:100%;max-width:160px;border-radius:10px;box-shadow:0 4px 16px rgba(30,30,47,0.13);margin-bottom:12px;object-fit:cover;background:#eee;">
+      <h2 id="rep-title" style="color:#e20909;margin:8px 0 6px 0;font-size:1.15rem;font-weight:900;letter-spacing:1px;text-shadow:0 2px 8px rgba(226,9,9,0.10);">Título</h2>
+      <div style="margin-bottom:12px;color:#1e1e2f;font-size:0.98rem;font-weight:500;" id="rep-desc">Sinopsis</div>
+      <div id="rep-iframe-container" style="width:100%;height:180px;max-width:320px;margin:0 auto 10px auto;">
+        
+      </div>
+    </div>
+  </div>
+  <style>
+    @keyframes fadeInModal {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes popUpModal {
+      0% { transform: scale(0.7); opacity: 0; }
+      80% { transform: scale(1.05); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    #modal-rep-content {
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    #modal-rep-content:hover {
+      box-shadow:0 24px 64px rgba(226,9,9,0.18),0 2px 8px #e20909;
+      transform: scale(1.03);
+    }
+  </style>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      var cards = document.querySelectorAll('.card');
+      var repModal = document.getElementById('modal-reproductor');
+      var repTitle = document.getElementById('rep-title');
+      var repDesc = document.getElementById('rep-desc');
+      var repImg = document.getElementById('rep-img');
+      var repIframeContainer = document.getElementById('rep-iframe-container');
+     
+      var trailers = {
+        'Wonder Woman 1984': 'sfM7_JLk-84',
+        'Soul': 'xOsLIiBStEs',
+        'Godzilla vs. Kong': 'odM92ap8_c0',
+        'Raya y el último dragón': '1VIZ89YYJ7w',
+        'The Mandalorian': 'aOC8E8z_ifw',
+        'WandaVision': 'sj9J2ecsUpY',
+        'Loki': 'nW948Va-l10',
+        'Stranger Things': 'b9EkMc79ZSU'
+      };
+      document.querySelectorAll('.card-action a').forEach(function(link) {
+        link.addEventListener('click', function(e) {
+          e.preventDefault();
+          var card = link.closest('.card');
+          var title = card.querySelector('.card-title').textContent;
+          var img = card.querySelector('img').getAttribute('src');
+          repTitle.textContent = title;
+          repImg.src = img;
+          repIframeContainer.innerHTML = '';
+          var iframe = document.createElement('iframe');
+          iframe.width = '100%';
+          iframe.height = '180';
+          iframe.style.borderRadius = '8px';
+          iframe.style.boxShadow = '0 2px 8px rgba(30,30,47,0.10)';
+          iframe.style.background = '#000';
+          iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+          iframe.allowFullscreen = true;
+          if (trailers[title]) {
+            iframe.src = 'https://www.youtube.com/embed/' + trailers[title] + '?rel=0';
+          } else {
+            iframe.src = '';
+          }
+          repIframeContainer.appendChild(iframe);
+          repDesc.textContent = card.querySelector('.card-desc').textContent;
+          repModal.style.display = 'flex';
+        });
+      });
+      
+      repModal.addEventListener('click', function(e) {
+        if (e.target === repModal) {
+          repModal.style.display = 'none';
+        }
+      });
+      
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+          repModal.style.display = 'none';
+        }
+      });
+    });
+  </script>
+  <footer>
+    <div style="background:rgba(255,255,255,0.97);padding:18px 0 10px 0;border-top:2px solid #e20909;box-shadow:0 -2px 8px rgba(30,30,47,0.07);text-align:center;">
+      <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-instagram">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-twitter">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Correo" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-correo">contacto@repelis.com</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;color:#1e1e2f;font-size:0.98rem;font-weight:500;" id="footer-copyright">&copy; 2025 RePelis. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script>
+    // Traducciones
+    const traducciones = {
+      es: {
+        logo: 'RePelis',
+        navInicio: 'Inicio',
+        navConfig: 'Configuración',
+        navCerrar: 'Cerrar sesión',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contacto@repelis.com',
+        copyright: '© 2025 RePelis. Todos los derechos reservados.'
+      },
+      en: {
+        logo: 'RePelis',
+        navInicio: 'Home',
+        navConfig: 'Settings',
+        navCerrar: 'Log out',
+        instagram: '@RePelisOfficial',
+        twitter: '@RePelisOfficial',
+        correoContacto: 'contact@repelis.com',
+        copyright: '© 2025 RePelis. All rights reserved.'
+      },
+      pt: {
+        logo: 'RePelis',
+        navInicio: 'Início',
+        navConfig: 'Configurações',
+        navCerrar: 'Sair',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contato@repelis.com',
+        copyright: '© 2025 RePelis. Todos os direitos reservados.'
+      }
+    };
+    function aplicarTraduccion(idioma) {
+      const t = traducciones[idioma] || traducciones['es'];
+      document.getElementById('logo-text').textContent = t.logo;
+      document.getElementById('nav-inicio').textContent = t.navInicio;
+      document.getElementById('nav-config').textContent = t.navConfig;
+      document.getElementById('nav-cerrar').textContent = t.navCerrar;
+      document.getElementById('contacto-instagram').textContent = t.instagram;
+      document.getElementById('contacto-twitter').textContent = t.twitter;
+      document.getElementById('contacto-correo').textContent = t.correoContacto;
+      document.getElementById('footer-copyright').textContent = t.copyright;
+    }
+    // Cargar idioma guardado
+    window.onload = function() {
+      const idioma = localStorage.getItem('idioma') || 'es';
+      aplicarTraduccion(idioma);
+    };
+  </script>
+</body>
+</html>

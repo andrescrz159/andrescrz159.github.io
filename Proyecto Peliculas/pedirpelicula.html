@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedir Película | RePelis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Material+Icons&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f 0%, #e20909 100%);
+      color: #1e1e2f;
+    }
+    header {
+      background: rgba(255,255,255,0.97);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e20909;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo img {
+      height: 48px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.12);
+    }
+    .logo span {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #e20909;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(30,30,47,0.08);
+    }
+    .main-flex {
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      max-width: 950px;
+      margin: 70px auto 40px auto;
+      gap: 48px;
+      padding: 0 18px;
+    }
+    .form-section {
+      max-width: 420px;
+      width: 100%;
+      margin: 0 0 0 6vw;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(30,30,47,0.13);
+      padding: 38px 28px 28px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      border: none;
+      transition: box-shadow 0.2s;
+    }
+    .form-section h2 {
+      font-size: 2.2rem;
+      color: #e20909;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(226,9,9,0.10);
+    }
+    .form-section p {
+      font-size: 1.13rem;
+      color: #333;
+      margin-bottom: 18px;
+      font-weight: 500;
+      text-align: center;
+      letter-spacing: 0.2px;
+    }
+    .form-section form {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .form-section label {
+      font-weight: 600;
+      color: #1e1e2f;
+      margin-bottom: 4px;
+      letter-spacing: 0.7px;
+    }
+    .input-icon {
+      position: relative;
+      width: 100%;
+    }
+    .input-icon input {
+      padding-left: 38px !important;
+      border: 1.5px solid #e5e5e5;
+      border-radius: 7px;
+      height: 38px;
+      font-size: 1rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      color: #1e1e2f;
+      background: #fafafa;
+    }
+    .input-icon input:focus {
+      outline: none;
+      border-color: #e20909;
+      box-shadow: 0 0 0 2px rgba(226,9,9,0.10);
+      background: #fff;
+    }
+    .input-icon input::placeholder {
+      color: #bdbdbd;
+      font-size: 0.98rem;
+      opacity: 1;
+      font-style: italic;
+    }
+    .input-icon .material-icons {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #e20909;
+      font-size: 1.3rem;
+      pointer-events: none;
+    }
+    .form-section button[type="submit"] {
+      background: linear-gradient(90deg, #e20909 60%, #1e1e2f 100%);
+      color: #fff;
+      padding: 15px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.13rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(226,9,9,0.10);
+      transition: background 0.3s, transform 0.2s, box-shadow 0.2s;
+      letter-spacing: 1.2px;
+      margin-top: 10px;
+    }
+    .form-section button[type="submit"]:hover {
+      background: linear-gradient(90deg, #1e1e2f 60%, #e20909 100%);
+      transform: translateY(-3px) scale(1.06);
+      box-shadow: 0 8px 24px rgba(226,9,9,0.18);
+    }
+    .form-section .link {
+      display: block;
+      margin-top: 18px;
+      font-size: 1.03rem;
+      text-align: center;
+      color: #1e1e2f;
+      letter-spacing: 0.2px;
+    }
+    .form-section .link a {
+      color: #e20909;
+      text-decoration: none;
+      font-weight: 700;
+      transition: color 0.2s;
+    }
+    .form-section .link a:hover {
+      color: #1e1e2f;
+      text-decoration: underline;
+      letter-spacing: 0.5px;
+    }
+    .img-section {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-width: 260px;
+      max-width: 400px;
+      padding: 0 10px;
+      position: relative;
+    }
+    .img-section img {
+      width: 100%;
+      max-width: 340px;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(30,30,47,0.18);
+      margin-bottom: 18px;
+      object-fit: cover;
+      background: #fff;
+      border: none;
+      aspect-ratio: unset;
+    }
+    .eslogan {
+      font-size: 1rem;
+      color: #fff;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.5px;
+      margin-top: 0;
+      margin-bottom: 0;
+      text-shadow: 0 2px 8px rgba(30,30,47,0.13);
+    }
+    nav a {
+      color: #1e1e2f;
+      margin-left: 24px;
+      text-decoration: none !important;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.5px;
+      border-radius: 8px;
+      padding: 7px 18px;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      border: none;
+      display: inline-block;
+    }
+    nav a:hover {
+      color: #e20909;
+      background: rgba(226,9,9,0.08);
+      text-decoration: none !important;
+      box-shadow: 0 2px 8px rgba(226,9,9,0.10);
+      border: none;
+    }
+    @media (max-width: 950px) {
+      .main-flex {
+        flex-direction: column;
+        gap: 24px;
+        align-items: center;
+      }
+      .img-section {
+        margin-top: 10px;
+      }
+    }
+    @media (max-width: 600px) {
+      header {
+        flex-direction: column;
+        gap: 10px;
+        padding: 10px 10px;
+      }
+      .form-section {
+        padding: 18px 4px 14px 4px;
+        margin: 18px 4px 10px 4px;
+      }
+      .logo img {
+        height: 36px;
+      }
+      .form-section h2 {
+        font-size: 1.3rem;
+      }
+      .main-flex {
+        flex-direction: column;
+        gap: 10px;
+        margin: 18px 4px 10px 4px;
+      }
+      .img-section img {
+        max-width: 98vw;
+      }
+      .eslogan {
+        font-size: 1rem;
+        padding: 8px 6px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="inicio.html" style="text-decoration:none;color:inherit;"><span id="logo-text">RePelis</span></a>
+    </div>
+    <nav>
+      <a href="inicio.html" id="nav-inicio">Inicio</a>
+      <a href="config.html" id="nav-config">Configuración</a>
+      <a href="iniciosesion.html" id="nav-cerrar">Cerrar sesión</a>
+    </nav>
+  </header>
+
+  <div class="main-flex">
+    <section class="form-section">
+      <h2>Pedir Película</h2>
+      <p>Busca y solicita la película que deseas ver.</p>
+      <form autocomplete="off" id="form-pedir">
+        <label for="buscador">Buscar película</label>
+        <div class="input-icon" style="position:relative;">
+          <span class="material-icons">search</span>
+          <input type="text" id="buscador" name="buscador" placeholder="Escribe el nombre de la película..." required autocomplete="off">
+          <ul id="sugerencias" style="list-style:none;padding:0;margin:2px 0 0 0;position:absolute;left:0;right:0;top:40px;background:#fff;border-radius:0 0 8px 8px;box-shadow:0 2px 8px rgba(30,30,47,0.10);z-index:2;display:none;"></ul>
+        </div>
+        <label for="nombre">Nombre de la película</label>
+        <div class="input-icon">
+          <span class="material-icons">movie</span>
+          <input type="text" id="nombre" name="nombre" placeholder="Nombre exacto de la película" required>
+        </div>
+        <label for="anio">Año</label>
+        <div class="input-icon">
+          <span class="material-icons">date_range</span>
+          <input type="text" id="anio" name="anio" placeholder="Año de estreno (opcional)">
+        </div>
+        <label for="comentario">Comentario</label>
+        <div class="input-icon">
+          <span class="material-icons">comment</span>
+          <input type="text" id="comentario" name="comentario" placeholder="¿Algún comentario adicional?">
+        </div>
+        <button type="submit">Solicitar película</button>
+      </form>
+      <div id="pantalla-carga" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(30,30,47,0.85);z-index:9999;flex-direction:column;align-items:center;justify-content:center;">
+        <div style="background:#fff;padding:38px 28px 28px 38px;border-radius:18px;box-shadow:0 8px 32px rgba(30,30,47,0.18);text-align:center;max-width:340px;">
+          <span class="material-icons" style="font-size:3rem;color:#e20909;">movie</span>
+          <h2 style="color:#e20909;margin:18px 0 8px 0;font-size:1.5rem;">¡Gracias por tu solicitud!</h2>
+          <p style="color:#1e1e2f;font-size:1.08rem;margin-bottom:18px;">Estamos procesando tu pedido.<br>Serás redirigido al inicio en unos segundos...</p>
+          <div class="loader" style="margin:0 auto;width:48px;height:48px;border:5px solid #e20909;border-top:5px solid #fff;border-radius:50%;animation:girar 1s linear infinite;"></div>
+        </div>
+      </div>
+      <span class="link"><a href="inicio.html">Volver al inicio</a></span>
+    </section>
+    <section class="img-section">
+      <img src="https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=400&q=80" alt="Películas destacadas">
+      <div class="eslogan">Cine sin fronteras: vive historias, emociones y aventuras en cada película. ¡Tu próxima favorita está aquí!</div>
+    </section>
+  </div>
+  <footer>
+    <div style="background:rgba(255,255,255,0.97);padding:18px 0 10px 0;border-top:2px solid #e20909;box-shadow:0 -2px 8px rgba(30,30,47,0.07);text-align:center;">
+      <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-instagram">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-twitter">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Correo" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-correo">contacto@repelis.com</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;color:#1e1e2f;font-size:0.98rem;font-weight:500;" id="footer-copyright">&copy; 2025 RePelis. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script>
+    
+    const traducciones = {
+      es: {
+        logo: 'RePelis',
+        navInicio: 'Inicio',
+        navConfig: 'Configuración',
+        navCerrar: 'Cerrar sesión',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contacto@repelis.com',
+        copyright: '© 2025 RePelis. Todos los derechos reservados.'
+      },
+      en: {
+        logo: 'RePelis',
+        navInicio: 'Home',
+        navConfig: 'Settings',
+        navCerrar: 'Log out',
+        instagram: '@RePelisOfficial',
+        twitter: '@RePelisOfficial',
+        correoContacto: 'contact@repelis.com',
+        copyright: '© 2025 RePelis. All rights reserved.'
+      },
+      pt: {
+        logo: 'RePelis',
+        navInicio: 'Início',
+        navConfig: 'Configurações',
+        navCerrar: 'Sair',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contato@repelis.com',
+        copyright: '© 2025 RePelis. Todos os direitos reservados.'
+      }
+    };
+    function aplicarTraduccion(idioma) {
+      const t = traducciones[idioma] || traducciones['es'];
+      document.getElementById('logo-text').textContent = t.logo;
+      document.getElementById('nav-inicio').textContent = t.navInicio;
+      document.getElementById('nav-config').textContent = t.navConfig;
+      document.getElementById('nav-cerrar').textContent = t.navCerrar;
+      document.getElementById('contacto-instagram').textContent = t.instagram;
+      document.getElementById('contacto-twitter').textContent = t.twitter;
+      document.getElementById('contacto-correo').textContent = t.correoContacto;
+      document.getElementById('footer-copyright').textContent = t.copyright;
+    }
+   
+    window.onload = function() {
+      const idioma = localStorage.getItem('idioma') || 'es';
+      aplicarTraduccion(idioma);
+    };
+   
+    const peliculas = [
+      "El Padrino",
+      "Titanic",
+      "Avatar",
+      "Interestelar",
+      "Matrix",
+      "Gladiador",
+      "Toy Story",
+      "Jurassic Park",
+      "Inception",
+      "Avengers: Endgame",
+      "Forrest Gump",
+      "El Señor de los Anillos",
+      "Harry Potter",
+      "Star Wars",
+      "La La Land",
+      "Coco",
+      "Spider-Man",
+      "Black Panther",
+      "Joker",
+      "Los Increíbles",
+      "Shrek",
+      "Rocky",
+      "El Rey León",
+      "Frozen",
+      "Buscando a Nemo",
+      "Up",
+      "Rapidos y Furiosos",
+      "Misión Imposible",
+      "Piratas del Caribe",
+      "Batman: El Caballero de la Noche",
+      "Deadpool",
+      "Doctor Strange",
+      "Capitana Marvel",
+      "Soul",
+      "Encanto",
+      "El Gran Gatsby",
+      "La vida es bella",
+      "Amélie",
+      "El Laberinto del Fauno",
+      "Parásitos",
+      "Whiplash",
+      "El Viaje de Chihiro",
+      "La Lista de Schindler",
+      "Gladiador",
+      "Los Juegos del Hambre",
+      "Crepúsculo",
+      "Dune",
+      "Top Gun",
+      "King Kong",
+      "Godzilla",
+      "El Hobbit"
+    ];
+    document.addEventListener('DOMContentLoaded', function() {
+      const buscador = document.getElementById('buscador');
+      const sugerencias = document.getElementById('sugerencias');
+      buscador.addEventListener('input', function() {
+        const valor = buscador.value.trim().toLowerCase();
+        if (valor.length === 0) {
+          sugerencias.style.display = 'none';
+          sugerencias.innerHTML = '';
+          return;
+        }
+        const filtradas = peliculas.filter(p => p.toLowerCase().includes(valor));
+        if (filtradas.length === 0) {
+          sugerencias.style.display = 'none';
+          sugerencias.innerHTML = '';
+          return;
+        }
+        sugerencias.innerHTML = filtradas.map(p => `
+          <li class='sugerencia-item'>${p}</li>
+        `).join('');
+        sugerencias.style.display = 'block';
+        Array.from(sugerencias.children).forEach((li, idx) => {
+          li.addEventListener('click', function() {
+            buscador.value = filtradas[idx];
+            sugerencias.style.display = 'none';
+            sugerencias.innerHTML = '';
+          });
+        });
+      });
+      document.addEventListener('click', function(e) {
+        if (!sugerencias.contains(e.target) && e.target !== buscador) {
+          sugerencias.style.display = 'none';
+        }
+      });
+      
+      const form = document.getElementById('form-pedir');
+      const pantallaCarga = document.getElementById('pantalla-carga');
+      form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const buscador = document.getElementById('buscador');
+        const nombre = document.getElementById('nombre');
+        if (buscador.value.trim() === '' || nombre.value.trim() === '') {
+          alert('Por favor, rellena todos los campos obligatorios.');
+          return;
+        }
+        pantallaCarga.style.display = 'flex';
+        setTimeout(function() {
+          window.location.href = 'inicio.html';
+        }, 2500);
+      });
+    });
+    
+    const style = document.createElement('style');
+    style.innerHTML = `@keyframes girar { 0% { transform: rotate(0deg);} 100% {transform: rotate(360deg);} }`;
+    document.head.appendChild(style);
+  </script>
+</body>
+</html>

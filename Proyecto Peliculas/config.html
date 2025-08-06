@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Configuración | RePelis</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; font-family: 'Poppins', Arial, sans-serif; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1e1e2f 0%, #e20909 100%);
+      color: #1e1e2f;
+    }
+    header {
+      background: rgba(255,255,255,0.97);
+      padding: 18px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2px solid #e20909;
+      box-shadow: 0 2px 8px rgba(30,30,47,0.07);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo span {
+      font-weight: 700;
+      font-size: 1.6rem;
+      color: #e20909;
+      letter-spacing: 1px;
+      text-shadow: 0 2px 8px rgba(30,30,47,0.08);
+    }
+    nav a {
+      color: #1e1e2f;
+      margin-left: 24px;
+      text-decoration: none !important;
+      font-weight: 600;
+      font-size: 1rem;
+      transition: color 0.2s;
+      letter-spacing: 0.5px;
+      border-radius: 8px;
+      padding: 7px 18px;
+      background: none;
+      box-shadow: none;
+      outline: none;
+      border: none;
+      display: inline-block;
+    }
+    nav a:hover {
+      color: #e20909;
+      background: rgba(226,9,9,0.08);
+      text-decoration: none !important;
+      box-shadow: 0 2px 8px rgba(226,9,9,0.10);
+      border: none;
+    }
+    .config-section {
+      max-width: 480px;
+      margin: 50px auto 40px auto;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 8px 32px rgba(30,30,47,0.18);
+      padding: 38px 28px 28px 38px;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+    .config-section h2 {
+      font-size: 2rem;
+      color: #e20909;
+      font-weight: 800;
+      margin-bottom: 8px;
+      letter-spacing: 1.5px;
+      text-shadow: 0 2px 12px rgba(226,9,9,0.10);
+    }
+    .config-section label {
+      font-weight: 600;
+      color: #1e1e2f;
+      margin-bottom: 4px;
+      letter-spacing: 0.7px;
+      display: block;
+    }
+    .config-section input[type="checkbox"] {
+      accent-color: #e20909;
+      width: 18px;
+      height: 18px;
+      margin-right: 8px;
+    }
+    .config-section select, .config-section input[type="email"] {
+      width: 100%;
+      padding: 12px 16px;
+      border: 2px solid #e20909;
+      border-radius: 10px;
+      font-size: 16px;
+      background: rgba(255,255,255,0.85);
+      color: #1e1e2f;
+      outline: none;
+      margin-bottom: 12px;
+      font-weight: 500;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .config-section select:focus, .config-section input[type="email"]:focus {
+      border: 2px solid #1e1e2f;
+      box-shadow: 0 0 0 2px rgba(226,9,9,0.18);
+    }
+    .config-section button {
+      background: linear-gradient(90deg, #e20909 60%, #1e1e2f 100%);
+      color: #fff;
+      padding: 13px 0;
+      border: none;
+      border-radius: 10px;
+      font-size: 1.13rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 12px rgba(226,9,9,0.10);
+      transition: background 0.3s, transform 0.2s;
+      letter-spacing: 1.2px;
+      margin-top: 10px;
+    }
+    .config-section button:hover {
+      background: linear-gradient(90deg, #1e1e2f 60%, #e20909 100%);
+      transform: translateY(-2px) scale(1.04);
+      box-shadow: 0 4px 18px rgba(226,9,9,0.18);
+    }
+    .config-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 600px) {
+      header { flex-direction: column; gap: 10px; padding: 10px 10px; }
+      .config-section { padding: 18px 4px 14px 4px; margin: 18px 4px 10px 4px; }
+      .logo span { font-size: 1.1rem; }
+      .config-section h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <a href="inicio.html" style="text-decoration:none;color:inherit;"><span id="logo-text">RePelis</span></a>
+    </div>
+    <nav>
+      <a href="inicio.html">Inicio</a>
+      <a href="config.html">Configuración</a>
+      <a href="iniciosesion.html">Cerrar sesión</a>
+    </nav>
+  </header>
+  <section class="config-section">
+    <h2 id="titulo-config">Configuración</h2>
+    <form autocomplete="off" id="configForm">
+      <label for="idioma" id="label-idioma">Idioma preferido</label>
+      <select id="idioma" name="idioma">
+        <option value="es">Español</option>
+        <option value="en">Inglés</option>
+        <option value="pt">Portugués</option>
+      </select>
+      <label for="tema" id="label-tema">Tema</label>
+      <select id="tema" name="tema">
+        <option value="oscuro">Oscuro</option>
+        <option value="claro">Claro</option>
+      </select>
+      <div class="config-row">
+        <input type="checkbox" id="notificaciones" name="notificaciones">
+        <label for="notificaciones" id="label-notificaciones">Recibir notificaciones de estrenos y novedades</label>
+      </div>
+      <label for="correo" id="label-correo">Correo de recuperación</label>
+      <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com">
+      <label for="privacidad" id="label-privacidad">Privacidad</label>
+      <select id="privacidad" name="privacidad">
+        <option value="publico">Público</option>
+        <option value="privado">Privado</option>
+        <option value="soloamigos">Solo amigos</option>
+      </select>
+      <div class="config-row">
+        <input type="checkbox" id="autoplay" name="autoplay">
+        <label for="autoplay" id="label-autoplay">Reproducir trailers automáticamente</label>
+      </div>
+      <div class="config-row">
+        <input type="checkbox" id="recordarSesion" name="recordarSesion">
+        <label for="recordarSesion" id="label-recordar">Recordar sesión en este dispositivo</label>
+      </div>
+      <label for="calidad" id="label-calidad">Calidad de video preferida</label>
+      <select id="calidad" name="calidad">
+        <option value="auto">Automática</option>
+        <option value="hd">HD</option>
+        <option value="fullhd">Full HD</option>
+        <option value="4k">4K</option>
+      </select>
+      <button type="submit" id="btn-guardar">Guardar cambios</button>
+    </form>
+  </section>
+  <footer>
+    <div style="background:rgba(255,255,255,0.97);padding:18px 0 10px 0;border-top:2px solid #e20909;box-shadow:0 -2px 8px rgba(30,30,47,0.07);text-align:center;">
+      <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;align-items:center;">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png" alt="Instagram" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-instagram">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/733/733579.png" alt="Twitter" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-twitter">@RePelisOficial</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <img src="https://cdn-icons-png.flaticon.com/512/732/732200.png" alt="Correo" style="width:28px;height:28px;vertical-align:middle;">
+          <span style="color:#e20909;font-weight:600;font-size:1.08rem;" id="contacto-correo">contacto@repelis.com</span>
+        </div>
+      </div>
+      <div style="margin-top:10px;color:#1e1e2f;font-size:0.98rem;font-weight:500;" id="footer-copyright">&copy; 2025 RePelis. Todos los derechos reservados.</div>
+    </div>
+  </footer>
+  <script>
+    // Traducciones
+    const traducciones = {
+      es: {
+        titulo: 'Configuración',
+        idioma: 'Idioma preferido',
+        tema: 'Tema',
+        notificaciones: 'Recibir notificaciones de estrenos y novedades',
+        correo: 'Correo de recuperación',
+        privacidad: 'Privacidad',
+        autoplay: 'Reproducir trailers automáticamente',
+        recordar: 'Recordar sesión en este dispositivo',
+        calidad: 'Calidad de video preferida',
+        btnGuardar: 'Guardar cambios',
+        publico: 'Público',
+        privado: 'Privado',
+        soloamigos: 'Solo amigos',
+        automatica: 'Automática',
+        hd: 'HD',
+        fullhd: 'Full HD',
+        k4: '4K',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contacto@repelis.com',
+        copyright: '© 2025 RePelis. Todos los derechos reservados.'
+      },
+      en: {
+        titulo: 'Settings',
+        idioma: 'Preferred language',
+        tema: 'Theme',
+        notificaciones: 'Receive notifications about premieres and news',
+        correo: 'Recovery email',
+        privacidad: 'Privacy',
+        autoplay: 'Autoplay trailers',
+        recordar: 'Remember session on this device',
+        calidad: 'Preferred video quality',
+        btnGuardar: 'Save changes',
+        publico: 'Public',
+        privado: 'Private',
+        soloamigos: 'Friends only',
+        automatica: 'Automatic',
+        hd: 'HD',
+        fullhd: 'Full HD',
+        k4: '4K',
+        instagram: '@RePelisOfficial',
+        twitter: '@RePelisOfficial',
+        correoContacto: 'contact@repelis.com',
+        copyright: '© 2025 RePelis. All rights reserved.'
+      },
+      pt: {
+        titulo: 'Configurações',
+        idioma: 'Idioma preferido',
+        tema: 'Tema',
+        notificaciones: 'Receber notificações de lançamentos e novidades',
+        correo: 'E-mail de recuperação',
+        privacidad: 'Privacidade',
+        autoplay: 'Reproduzir trailers automaticamente',
+        recordar: 'Lembrar sessão neste dispositivo',
+        calidad: 'Qualidade de vídeo preferida',
+        btnGuardar: 'Salvar alterações',
+        publico: 'Público',
+        privado: 'Privado',
+        soloamigos: 'Apenas amigos',
+        automatica: 'Automática',
+        hd: 'HD',
+        fullhd: 'Full HD',
+        k4: '4K',
+        instagram: '@RePelisOficial',
+        twitter: '@RePelisOficial',
+        correoContacto: 'contato@repelis.com',
+        copyright: '© 2025 RePelis. Todos os direitos reservados.'
+      }
+    };
+    function aplicarTraduccion(idioma) {
+      const t = traducciones[idioma] || traducciones['es'];
+      document.getElementById('titulo-config').textContent = t.titulo;
+      document.getElementById('label-idioma').textContent = t.idioma;
+      document.getElementById('label-tema').textContent = t.tema;
+      document.getElementById('label-notificaciones').textContent = t.notificaciones;
+      document.getElementById('label-correo').textContent = t.correo;
+      document.getElementById('label-privacidad').textContent = t.privacidad;
+      document.getElementById('label-autoplay').textContent = t.autoplay;
+      document.getElementById('label-recordar').textContent = t.recordar;
+      document.getElementById('label-calidad').textContent = t.calidad;
+      document.getElementById('btn-guardar').textContent = t.btnGuardar;
+      // Opciones select privacidad
+      const priv = document.getElementById('privacidad');
+      priv.options[0].text = t.publico;
+      priv.options[1].text = t.privado;
+      priv.options[2].text = t.soloamigos;
+      // Opciones select calidad
+      const cal = document.getElementById('calidad');
+      cal.options[0].text = t.automatica;
+      cal.options[1].text = t.hd;
+      cal.options[2].text = t.fullhd;
+      cal.options[3].text = t.k4;
+      // Footer
+      document.getElementById('contacto-instagram').textContent = t.instagram;
+      document.getElementById('contacto-twitter').textContent = t.twitter;
+      document.getElementById('contacto-correo').textContent = t.correoContacto;
+      document.getElementById('footer-copyright').textContent = t.copyright;
+    }
+    document.getElementById('idioma').addEventListener('change', function() {
+      aplicarTraduccion(this.value);
+    });
+    // Guardar configuración en localStorage y aplicar cambios reales
+    document.getElementById('configForm').onsubmit = function(e) {
+      e.preventDefault();
+      const idioma = document.getElementById('idioma').value;
+      const tema = document.getElementById('tema').value;
+      const notificaciones = document.getElementById('notificaciones').checked;
+      const correo = document.getElementById('correo').value;
+      const privacidad = document.getElementById('privacidad').value;
+      const autoplay = document.getElementById('autoplay').checked;
+      const recordarSesion = document.getElementById('recordarSesion').checked;
+      const calidad = document.getElementById('calidad').value;
+      // Guardar en localStorage
+      localStorage.setItem('idioma', idioma);
+      localStorage.setItem('tema', tema);
+      localStorage.setItem('notificaciones', notificaciones);
+      localStorage.setItem('correo', correo);
+      localStorage.setItem('privacidad', privacidad);
+      localStorage.setItem('autoplay', autoplay);
+      localStorage.setItem('recordarSesion', recordarSesion);
+      localStorage.setItem('calidad', calidad);
+      // Aplicar tema
+      if (tema === 'oscuro') {
+        document.body.style.background = 'linear-gradient(135deg, #1e1e2f 0%, #e20909 100%)';
+        document.body.style.color = '#1e1e2f';
+      } else {
+        document.body.style.background = 'linear-gradient(135deg, #fff 0%, #e20909 100%)';
+        document.body.style.color = '#222';
+      }
+      aplicarTraduccion(idioma);
+      alert('¡Cambios guardados y aplicados!');
+    };
+    // Cargar configuración al abrir
+    window.onload = function() {
+      if(localStorage.getItem('idioma')) document.getElementById('idioma').value = localStorage.getItem('idioma');
+      if(localStorage.getItem('tema')) document.getElementById('tema').value = localStorage.getItem('tema');
+      if(localStorage.getItem('notificaciones')) document.getElementById('notificaciones').checked = (localStorage.getItem('notificaciones') === 'true');
+      if(localStorage.getItem('correo')) document.getElementById('correo').value = localStorage.getItem('correo');
+      if(localStorage.getItem('privacidad')) document.getElementById('privacidad').value = localStorage.getItem('privacidad');
+      if(localStorage.getItem('autoplay')) document.getElementById('autoplay').checked = (localStorage.getItem('autoplay') === 'true');
+      if(localStorage.getItem('recordarSesion')) document.getElementById('recordarSesion').checked = (localStorage.getItem('recordarSesion') === 'true');
+      if(localStorage.getItem('calidad')) document.getElementById('calidad').value = localStorage.getItem('calidad');
+      // Aplicar tema guardado
+      if(localStorage.getItem('tema') === 'claro') {
+        document.body.style.background = 'linear-gradient(135deg, #fff 0%, #e20909 100%)';
+        document.body.style.color = '#222';
+      }
+      // Aplicar idioma guardado
+      aplicarTraduccion(localStorage.getItem('idioma') || 'es');
+    };
+  </script>
+</body>
+</html>
